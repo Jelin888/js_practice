@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Evaluator</title>
+</head>
+<body>
+
+<h3>ENTER NUMBER</h3>
+<input type="number" id="num">
+<button onclick="evaluateNumber()">Check</button>
+
+<h3>PRIME NUMBER</h3>
+<input type="text" id="prime" >
+
+<h3>ODD (OR) EVEN</h3>
+<input type="text" id="oddEven" >
+
+<h3>PALINDROME</h3>
+<input type="text" id="palindrome">
+
+<h3>NEON NUMBER</h3>
+<input type="text" id="neon" >
+
+<h3>ARRAY STRING NUMBER</h3>
+<input type="text" id="arrayString">
+
+<h3>SPY NUMBER</h3>
+<input type="text" id="spy">
+
+<h3>PERFECT NUMBER</h3>
+<input type="text" id="perfect">
+
+<script>
+
+function evaluateNumber() {
+
+    let num = Number(document.getElementById("num").value);
+
+    // PRIME
+    let isPrime = true;
+    if (num <= 1) isPrime = false;
+    for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) {
+            isPrime = false;
+            break;
+        }
+    }
+    document.getElementById("prime").value = isPrime ? "Prime" : "Not Prime";
+
+    // ODD OR EVEN
+    document.getElementById("oddEven").value = (num % 2 === 0) ? "Even" : "Odd";
+
+    // PALINDROME
+    let reversed = num.toString().split("").reverse().join("");
+    document.getElementById("palindrome").value = 
+        (num.toString() === reversed) ? "Palindrome" : "Not Palindrome";
+
+    // NEON NUMBER
+    let square = num * num;
+    let sum = square.toString().split("").reduce((a,b)=>a+parseInt(b),0);
+    document.getElementById("neon").value = 
+    
+        (sum === num) ? "Neon Number" : "Not Neon";
+
+    // ARRAY STRING NUMBER (digits array)
+    let arr = num.toString().split("");
+    document.getElementById("arrayString").value = arr.join(", ");
+
+    // SPY NUMBER
+    let digits = num.toString().split("").map(Number);
+    let digitSum = digits.reduce((a,b)=>a+b,0);
+    let digitProduct = digits.reduce((a,b)=>a*b,1);
+    document.getElementById("spy").value = 
+        (digitSum === digitProduct) ? "Spy Number" : "Not Spy";
+
+    // PERFECT NUMBER
+    let perfectSum = 0;
+    for (let i = 1; i <= num/2; i++) {
+        if (num % i === 0) perfectSum += i;
+    }
+    document.getElementById("perfect").value = 
+        (perfectSum === num) ? "Perfect Number" : "Not Perfect";
+}
+
+</script>
+
+</body>
+</html>

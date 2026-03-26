@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>star</title>
+</head>
+<body>
+    
+</body>
+</html>
+<script>
+    for(a=1;a<=5;a++)
+{
+    document.write("<br>")
+    for(let b=1;b<=a;b++)
+{
+    document.write("*")
+}}
+for(j=5;j>=1;j--)
+{
+    document.write("<br>")
+    for(let e=1;e<j;e++)
+{
+    document.write("*")
+}
+}
+let n=5
+let output = "";
+for(let i=1;i<=n;i++)
+    {
+        let spaces="".repeat(n-i);
+        let stars="*".repeat(2*i-1);
+        output += spaces + stars +"\n";
+    }
+    document.getElementById("pattern").textContent=output;
+
+</script>

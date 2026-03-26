@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify</title>
+    <script src="spotify.js"></script>
+</head>
+<body style="background-color: black;">
+<style>
+    button{
+        background-color: greenyellow;
+        border: 2px solid white;
+        border-radius: 20px;
+        padding: 20px;
+        margin: 100px;
+        height: 70px;
+        width: 150px;
+    }
+</style>
+<center>    
+    <h1 style="color: greenyellow;">SPOTIFY</h1>
+<h3 style="color: white;">Choose Music Director</h3>
+
+<button onclick="selectDirector('Arijith Singh')">Arijith Singh</button>
+<button onclick="selectDirector('ARR')">AR Rahman</button>
+<button onclick="selectDirector('yuvan')">Yuvan</button>
+<button onclick="selectDirector('Sid Sriram')"> Sid Sriram</button>
+</center>
+<div id="playlist">
+    
+</div>
+    
+<div id="songs"></div>
+</body>
+</html>
